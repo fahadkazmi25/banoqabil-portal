@@ -1,7 +1,9 @@
 import CollapsibleSection from "../Form/CollapsibleSection"
 import FormField from "../Form/FormField"
 
-export default function AddressSection({ formData, errors, updateField }) {
+export default function AddressSection({ formData, errors, updateField ,provinces,
+  districts,
+  tehsils,}) {
   return (
     <CollapsibleSection title="Current Address" subtitle="Enter your address info here">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -12,10 +14,11 @@ export default function AddressSection({ formData, errors, updateField }) {
           onChange={(val) => updateField("province", val)}
           required
           options={[
-            { value: "punjab", label: "Punjab" },
-            { value: "sindh", label: "Sindh" },
-            { value: "kpk", label: "KPK" },
-            { value: "balochistan", label: "Balochistan" }
+            { value: "", label: "Select Province" },
+            ...provinces.map((p) => ({
+              value: p.gen_province_state_id,
+              label: p.province_state_name,
+            })),
           ]}
           // error={errors.province}
         />
@@ -26,8 +29,11 @@ export default function AddressSection({ formData, errors, updateField }) {
           onChange={(val) => updateField("district", val)}
           required
           options={[
-            { value: "district1", label: "District 1" },
-            { value: "district2", label: "District 2" }
+            { value: "", label: "Select District" },
+            ...districts.map((d) => ({
+              value: d.gen_district_id,
+              label: d.district_name,
+            })),
           ]}
           // error={errors.district}
         />
@@ -38,14 +44,18 @@ export default function AddressSection({ formData, errors, updateField }) {
           onChange={(val) => updateField("tehsil", val)}
           required
           options={[
-            { value: "tehsil1", label: "Tehsil 1" },
-            { value: "tehsil2", label: "Tehsil 2" }
+            { value: "", label: "Select Tehsil" },
+            ...tehsils.map((t) => ({
+              value: t.gen_tehsil_id,
+              label: t.tehsil_name,
+            })),
           ]}
           // error={errors.tehsil}
         />
         <FormField
           label="City/Village/Town"
           type="text"
+          maxLength={50}
           value={formData.cityVillageTown}
           onChange={(val) => updateField("cityVillageTown", val)}
           placeholder="Enter Address"
@@ -54,6 +64,7 @@ export default function AddressSection({ formData, errors, updateField }) {
         <FormField
           label="Street No. / House No. / Plot No."
           type="text"
+          maxLength={50}
           value={formData.streetNo}
           onChange={(val) => updateField("streetNo", val)}
           placeholder="Enter Address"

@@ -11,6 +11,8 @@ export default function FormField({
   maxLength,
   numericOnly = false,
   maxValue,
+  alphabeticOnly,
+  alphanumericOnly,
   options = [],
   className = "",
   ...props
@@ -94,8 +96,8 @@ export default function FormField({
             value={value || ""}
             onChange={(e) => {
               let val = e.target.value;
-
               if (numericOnly) {
+                // Allow only numbers
                 val = val.replace(/\D/g, "");
                 if (maxLength && val.length > maxLength) {
                   val = val.slice(0, maxLength);
@@ -103,12 +105,24 @@ export default function FormField({
                 if (maxValue && Number(val) > maxValue) {
                   return;
                 }
-              } else {
+              } if(alphabeticOnly){
+                val = val.replace(/[^A-Za-z ]/g, "");
+                if (maxLength && val.length > maxLength) {
+                  val = val.slice(0, maxLength);
+                }
+                
+              }  else if (alphanumericOnly) {
+                // Allow only alphanumeric characters (A-Z, 0-9) and spaces
+                val = val.replace(/[^A-Za-z0-9 ]/g, "");
+                if (maxLength && val.length > maxLength) {
+                  val = val.slice(0, maxLength);
+                }
+              }  else {
+                // Text case
                 if (type === "text" && val.length > 50) {
                   val = val.slice(0, 50);
                 }
               }
-
               onChange(val);
             }}
             placeholder={placeholder}

@@ -11,10 +11,21 @@ import CenterPreferencesSection from "@/components/Sections/CenterPreferenceSect
 import EducationSection from "@/components/Sections/EducationSection"
 import DocumentUploadsSection from "@/components/Sections/UploadDocumentsSection"
 import CourseSelectionSection from "@/components/Sections/CourseSelectionSection"
+import { useCountries } from "@/lib/hooks/useCountries"
+import { useProvinces } from "@/lib/hooks/useProvinces"
+import { useDistricts } from "@/lib/hooks/useDistricts"
+import { useTehsils } from "@/lib/hooks/useTehsils"
+
 
 
 
 export default function Form() {
+  
+  const { data: countries, loading: loadingCountries, error: errorCountries } = useCountries();
+  const { data: provinces, loading: loadingProvinces, error: errorProvinces } = useProvinces();
+  const { data: districts, loading: loadingDistricts, error: errorDistricts } = useDistricts();
+  const { data: tehsils, loading: loadingTehsils, error: errorTehsils } = useTehsils();
+  // console.log(countries,provinces,tehsils,districts)
   const [formData, setFormData] = useState({
     role: "",
     province: "",
@@ -39,7 +50,7 @@ export default function Form() {
     schoolCollegeInstitute: "",
     boardUniversity: "",
   })
-
+// console.log(formData)
   const [errors, setErrors] = useState({})
 
   const updateField = (field, value) => {
@@ -52,6 +63,14 @@ export default function Form() {
   const handleSubmit = () => {
     console.log("Form submitted:", formData)
   }
+  const filteredDistricts = districts.filter(
+    (d) => d.gen_province_state_id === Number(formData.province)
+  );
+
+  // ✅ Filter tehsils based on selected district
+  const filteredTehsils = tehsils.filter(
+    (t) => t.gen_district_id === Number(formData.district)
+  );
 
   return (
     <div className="w-full mb-14 mt-6 ">
@@ -62,7 +81,9 @@ export default function Form() {
         <div className="p-6 md:p-8">
           
           <RoleSection formData={formData} updateField={updateField} errors={errors} />
-          <AddressSection formData={formData} updateField={updateField} errors={errors} />
+          <AddressSection formData={formData} updateField={updateField} errors={errors}   provinces={provinces}
+            districts={filteredDistricts}
+            tehsils={filteredTehsils} />
           <PersonalInfoSection formData={formData} updateField={updateField} />
           <StudentContactSection formData={formData} updateField={updateField} />
           <GuardianContactSection formData={formData} updateField={updateField} />

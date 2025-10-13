@@ -8,9 +8,9 @@ export default function CollapsibleSection({ title, subtitle, children, defaultO
     return (
         <div className="border-b border-gray-200">
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="w-full flex items-center justify-between py-4 text-left 
-                     hover:bg-[#33BAAD]/10 transition-colors" // ✅ Hover now greenish tint
+          // onClick={() => setIsOpen(!isOpen)}
+          className="w-full flex items-center justify-between py-4 text-left "
+                    //  hover:bg-[#33BAAD]/10 transition-colors" // ✅ Hover now greenish tint
         >
           <div>
             {/* ✅ Keep gray text */}
@@ -19,11 +19,11 @@ export default function CollapsibleSection({ title, subtitle, children, defaultO
           </div>
   
           {/* ✅ Icons use brand green */}
-          {isOpen ? (
+          {/* {isOpen ? (
             <ChevronUp className="w-5 h-5 text-gray-400" />
           ) : (
             <ChevronDown className="w-5 h-5 text-gray-400" />
-          )}
+          )} */}
         </button>
         {isOpen && <div className="transition-all duration-300 ease-in-out  pb-6 mt-4">{children}</div>}
       </div>

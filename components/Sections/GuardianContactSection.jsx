@@ -15,6 +15,8 @@ export default function GuardianContactSection({ formData, updateField, errors }
           value={formData.fatherGuardianName}
           onChange={(val) => updateField("fatherGuardianName", val)}
           placeholder="Enter Name"
+          alphabeticOnly
+          maxLength={50}
           required
           // error={errors.fatherGuardianName}
         />
@@ -25,7 +27,7 @@ export default function GuardianContactSection({ formData, updateField, errors }
           onChange={(val) => updateField("fatherGuardianPhone", val)}
           placeholder="03xxxxxxxxxx"
           numericOnly
-          maxLength={11}
+          maxLength={20}
           required
           // error={errors.fatherGuardianPhone}
         />
