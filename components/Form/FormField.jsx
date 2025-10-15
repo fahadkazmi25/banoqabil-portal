@@ -149,7 +149,7 @@ export default function FormField({
           {required && <span className="text-red-500 ml-1">*</span>}
         </label>
       </div>
-      {error && <span className="text-red-500 text-xs mt-1 font-medium">{error}</span>}
+      {error && <span className="text-red-500 text-xs italic mt-1 font-medium">{error}</span>}
     </div>
   )
 }

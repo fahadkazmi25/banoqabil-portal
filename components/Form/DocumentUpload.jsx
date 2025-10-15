@@ -49,7 +49,7 @@ const DocumentUpload = ({
         
         // Show errors if any
         if (errors.length > 0) {
-          alert(errors.join('\n'));
+          // alert(errors.join('\n'));
         }
         
         // Add valid files

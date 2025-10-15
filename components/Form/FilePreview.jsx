@@ -30,14 +30,14 @@ export default function FilePreview({ file, onRemove }) {
         {/* Left section: icon + file info */}
         <div className="flex items-center space-x-3">
           <Image
-            src={previewUrl || "/pdf.svg"}
+            src={"/pdf.svg"}
             alt="File preview"
             width={32}
             height={32}
             className="rounded-md object-cover"
           />
           <div>
-            <p className="text-sm font-medium text-gray-900">{file.name}</p>
+            <p className="text-sm font-medium text-gray-900">{file.name.slice(0,15)}...</p>
             <p className="text-xs text-gray-500">
               {(file.size / 1024).toFixed(1)} KB •{" "}
               {file.uploading ? "Uploading..." : "Uploaded"}

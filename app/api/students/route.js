@@ -4,7 +4,7 @@ export async function POST(request) {
   try {
     // Get the FormData from the request
     const formData = await request.formData();
-    console.log(formData,"inside formdata")
+    // console.log(formData,"inside formdata")
     // Construct the full URL
     const fullUrl = `${EXTERNAL_API_CONFIG.BASE_URL}${EXTERNAL_API_CONFIG.ENDPOINTS.FORMSUBMISSION}`;
     
