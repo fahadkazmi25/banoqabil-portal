@@ -16,6 +16,7 @@ export default function CenterPreferencesSection({ formData, errors, updateField
                 value={formData.preferredTrainingCity}
                 onChange={(val) => updateField("preferredTrainingCity", val)}
                 required
+                error={errors.preferredTrainingCity}
                 options={[
                   { value: "city1", label: "City 1" },
                   { value: "city2", label: "City 2" }
@@ -27,6 +28,7 @@ export default function CenterPreferencesSection({ formData, errors, updateField
                 value={formData.preferredTrainingCenter}
                 onChange={(val) => updateField("preferredTrainingCenter", val)}
                 required
+                error={errors.preferredTrainingCenter}
                 options={[
                   { value: "center1", label: "Center 1" },
                   { value: "center2", label: "Center 2" }

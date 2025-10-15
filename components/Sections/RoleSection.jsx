@@ -16,7 +16,7 @@ export default function RoleSection({ formData, updateField, errors }) {
           { value: "parent", label: "I am the Parent/Guardian" },
           { value: "other", label: "Other" }
         ]}
-        // error={errors.role}
+        error={errors.role}
       />
     </div>
   )

@@ -46,7 +46,7 @@ export default function FormField({
               {...props}
             >
               <option disabled hidden className="text-black" value=''>Select</option>
-              {options.map((option) => (
+              {options?.map((option) => (
                 <option
                   key={option.value}
                   value={option.value}

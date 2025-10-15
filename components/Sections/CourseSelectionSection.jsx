@@ -2,7 +2,7 @@
 import CollapsibleSection from "../Form/CollapsibleSection"
 import FormField from "../Form/FormField"
 
-export default function CourseSelectionSection({ formData, updateField, errors }) {
+export default function CourseSelectionSection({ formData, updateField, errors ,courses}) {
   return (
     <CollapsibleSection
       title="Course Selection"
@@ -16,10 +16,13 @@ export default function CourseSelectionSection({ formData, updateField, errors }
           onChange={(val) => updateField("course1", val)}
           required
           options={[
-            { value: "course1", label: "Course 1" },
-            { value: "course2", label: "Course 2" }
+            { value: "", label: "Select Course 1" },
+            ...courses?.map((c) => ({
+              value: c.gen_courses_id,
+              label: c.course_name,
+            })),
           ]}
-          // error={errors.course1}
+          error={errors.course1}
         />
         <FormField
           label="Course 2"
@@ -28,10 +31,13 @@ export default function CourseSelectionSection({ formData, updateField, errors }
           onChange={(val) => updateField("course2", val)}
           required
           options={[
-            { value: "course1", label: "Course 1" },
-            { value: "course2", label: "Course 2" }
+            { value: "", label: "Select Course 2" },
+            ...courses?.map((c) => ({
+              value: c.gen_courses_id,
+              label: c.course_name,
+            })),
           ]}
-          // error={errors.course2}
+          error={errors.course2}
         />
         <FormField
           label="Course 3"
@@ -40,10 +46,13 @@ export default function CourseSelectionSection({ formData, updateField, errors }
           onChange={(val) => updateField("course3", val)}
           required
           options={[
-            { value: "course1", label: "Course 1" },
-            { value: "course2", label: "Course 2" }
+            { value: "", label: "Select Course 3" },
+            ...courses?.map((c) => ({
+              value: c.gen_courses_id,
+              label: c.course_name,
+            })),
           ]}
-          // error={errors.course3}
+          error={errors.course3}
         />
       </div>
     </CollapsibleSection>

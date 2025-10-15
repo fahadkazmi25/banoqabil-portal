@@ -20,7 +20,7 @@ export default function AddressSection({ formData, errors, updateField ,province
               label: p.province_state_name,
             })),
           ]}
-          // error={errors.province}
+          error={errors.province}
         />
         <FormField
           label="District"
@@ -35,7 +35,7 @@ export default function AddressSection({ formData, errors, updateField ,province
               label: d.district_name,
             })),
           ]}
-          // error={errors.district}
+          error={errors.district}
         />
         <FormField
           label="Tehsil"
@@ -50,7 +50,7 @@ export default function AddressSection({ formData, errors, updateField ,province
               label: t.tehsil_name,
             })),
           ]}
-          // error={errors.tehsil}
+          error={errors.tehsil}
         />
         <FormField
           label="City/Village/Town"
@@ -59,12 +59,14 @@ export default function AddressSection({ formData, errors, updateField ,province
           value={formData.cityVillageTown}
           onChange={(val) => updateField("cityVillageTown", val)}
           placeholder="Enter Address"
+          error={errors.cityVillageTown}
           required
         />
         <FormField
           label="Street No. / House No. / Plot No."
           type="text"
           maxLength={50}
+          error={errors.streetNo}
           value={formData.streetNo}
           onChange={(val) => updateField("streetNo", val)}
           placeholder="Enter Address"

@@ -12,11 +12,12 @@ export default function PersonalInfoSection({ formData, updateField, errors }) {
         <FormField
           label="Full Name"
           type="text"
-          // value={formData.fullName}
-          // onChange={(val) => updateField("fullName", val)}
+          alphabeticOnly
+          value={formData.fullName}
+          onChange={(val) => updateField("fullName", val)}
           placeholder="Enter Name"
           required
-          // error={errors.fullName}
+          error={errors.fullName}
         />
         <FormField
           label="Gender"
@@ -29,7 +30,7 @@ export default function PersonalInfoSection({ formData, updateField, errors }) {
             { value: "female", label: "Female" },
             { value: "other", label: "Other" }
           ]}
-          // error={errors.gender}
+          error={errors.gender}
         />
         <FormField
           label="Date Of Birth"
@@ -37,7 +38,7 @@ export default function PersonalInfoSection({ formData, updateField, errors }) {
           value={formData.dateOfBirth}
           onChange={(val) => updateField("dateOfBirth", val)}
           required
-          // error={errors.dateOfBirth}
+          error={errors.dateOfBirth}
         />
       </div>
     </CollapsibleSection>

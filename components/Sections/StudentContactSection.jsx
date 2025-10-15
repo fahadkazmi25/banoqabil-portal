@@ -18,7 +18,7 @@ export default function StudentContactSection({ formData, updateField, errors })
           numericOnly
           maxLength={11}
           required
-          // error={errors.phoneNumber}
+          error={errors.phoneNumber}
         />
         <FormField
           label="Email Address"
@@ -27,7 +27,7 @@ export default function StudentContactSection({ formData, updateField, errors })
           onChange={(val) => updateField("emailAddress", val)}
           placeholder="@gmail.com"
           required
-          // error={errors.emailAddress}
+          error={errors.emailAddress}
         />
         <FormField
           label="Preferred Contact Method"
@@ -40,7 +40,7 @@ export default function StudentContactSection({ formData, updateField, errors })
             { value: "email", label: "Email Only" },
             { value: "phone", label: "Phone Only" }
           ]}
-          // error={errors.preferredContactMethod}
+          error={errors.preferredContactMethod}
         />
       </div>
     </CollapsibleSection>

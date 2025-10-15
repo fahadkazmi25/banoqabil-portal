@@ -18,7 +18,7 @@ export default function GuardianContactSection({ formData, updateField, errors }
           alphabeticOnly
           maxLength={50}
           required
-          // error={errors.fatherGuardianName}
+          error={errors.fatherGuardianName}
         />
         <FormField
           label="Father/Guardian's Phone Number"
@@ -29,7 +29,7 @@ export default function GuardianContactSection({ formData, updateField, errors }
           numericOnly
           maxLength={20}
           required
-          // error={errors.fatherGuardianPhone}
+          error={errors.fatherGuardianPhone}
         />
       </div>
     </CollapsibleSection>

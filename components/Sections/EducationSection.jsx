@@ -1,110 +1,101 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import FormField from "../Form/FormField";
 import UploadField from "../Form/UploadField";
 import { PlusCircle, Trash2Icon } from "lucide-react";
 import CollapsibleSection from "../Form/CollapsibleSection";
+import FilePreview from "../Form/FilePreview";
 
-export default function EducationSection() {
-  const [educations, setEducations] = useState([
-    {
-      qualification: "",
-      schoolCollegeInstitute: "",
-      boardUniversity: "",
-      file: null,
-    },
-  ]);
-
-  // ✅ Add new education block (up to 10)
-  const addEducation = () => {
-    if (educations.length < 10) {
-      setEducations([
-        ...educations,
-        {
-          qualification: "",
-          schoolCollegeInstitute: "",
-          boardUniversity: "",
-          file: null,
-        },
-      ]);
-    }
-  };
-
-  // ✅ Remove one education block
-  const removeEducation = (index) => {
-    setEducations(educations.filter((_, i) => i !== index));
-  };
-
-  // ✅ Update field in a specific education block
-  const updateField = (index, field, value) => {
-    const updated = [...educations];
-    updated[index][field] = value;
-    setEducations(updated);
-  };
-
+export default function EducationSection({
+  educations,
+  updateEducationField,
+  addEducation,
+  removeEducation,
+  errors,
+  studylevels,
+  university,
+}) {
   return (
     <CollapsibleSection
       title="Student Educational Information"
       subtitle="Enter your educational details here"
     >
-      {educations.map((edu, index) => (
+      {educations?.map((edu, index) => (
         <div
           key={index}
           className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4 border-b border-gray-200 rounded-lg relative"
         >
+          {/* Qualification */}
           <FormField
             label="Qualification"
             type="select"
             value={edu.qualification}
-            onChange={(val) => updateField(index, "qualification", val)}
+            onChange={(val) =>
+              updateEducationField(index, "qualification", val)
+            }
             required
+            error={errors[`educations.${index}.qualification`]}
             options={[
-              { value: "matric", label: "Matric" },
-              { value: "intermediate", label: "Intermediate" },
-              { value: "bachelors", label: "Bachelors" },
-              { value: "masters", label: "Masters" },
+              { value: "", label: "Select study level" },
+              ...studylevels?.map((c) => ({
+                value: c.gen_study_level_id,
+                label: c.level_name,
+              })),
             ]}
           />
 
+          {/* Institute Name */}
           <FormField
             label="School / College / Institute Name"
             type="text"
             value={edu.schoolCollegeInstitute}
+            error={errors[`educations.${index}.schoolCollegeInstitute`]}
             onChange={(val) =>
-              updateField(index, "schoolCollegeInstitute", val)
+              updateEducationField(index, "schoolCollegeInstitute", val)
             }
             placeholder="Enter school/college/institute name"
-          alphabeticOnly
-          maxLength={50}
-          required
-            // options={[
-            //   { value: "school1", label: "School 1" },
-            //   { value: "school2", label: "School 2" },
-            // ]}
+            alphabeticOnly
+            maxLength={50}
+            required
           />
 
+          {/* Board / University */}
           <FormField
             label="Board / University"
             type="select"
             value={edu.boardUniversity}
-            onChange={(val) => updateField(index, "boardUniversity", val)}
+            error={errors[`educations.${index}.boardUniversity`]}
+            onChange={(val) =>
+              updateEducationField(index, "boardUniversity", val)
+            }
             required
             options={[
-              { value: "board1", label: "Board 1" },
-              { value: "board2", label: "Board 2" },
+              { value: "", label: "Select univeristy/board" },
+              ...university?.map((u) => ({
+                value: u.gen_university_id,
+                label: u.university_board_name,
+              })),
             ]}
           />
 
+          {/* Upload File */}
           <UploadField
+            id={`fileInput-${index}`}
             label="Upload Degree Or Any IT Course Certificate"
             subLabel="Accepted formats: JPG, PNG, PDF | Max Size: 5MB"
-            error=""
+            value={edu.file}
+            removeFile={() => updateEducationField(index, "file", null)}
+            error={errors[`educations.${index}.file`]}
             onChange={(e) =>
-              updateField(index, "file", e.target.files[0] || null)
+              updateEducationField(index, "file", e.target.files[0] || null)
             }
           />
+          <FilePreview
+            file={edu.file}
+            onRemove={() => updateEducationField(index, "file", null)}
+          />
 
-          {/* ❌ Remove button */}
+          {/* Remove Button */}
           {index > 0 && (
             <div className="col-span-1 md:col-span-2 flex justify-end mt-2">
               <button
@@ -121,7 +112,7 @@ export default function EducationSection() {
         </div>
       ))}
 
-      {/* ➕ Add More button */}
+      {/* ➕ Add More Education */}
       {educations.length < 10 && (
         <button
           type="button"
@@ -130,7 +121,6 @@ export default function EducationSection() {
                      bg-[#EAF4F3] text-[#2C8E84] hover:bg-[#D6EFEC] transition-colors"
         >
           <PlusCircle className="text-lg font-bold" />
-          {/* <span className="text-lg font-bold">＋</span> */}
           Add More Education
         </button>
       )}
