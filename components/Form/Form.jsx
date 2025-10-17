@@ -59,7 +59,7 @@ export default function Form() {
   }
   return (
     <div className="w-full mb-14 mt-6">
-      <ProgressBar currentStep={1} totalSteps={8} />
+     <ProgressBar currentStep={1} totalSteps={9} formData={formData} errors={errors} />
 
       <div className="bg-white border border-gray-100 rounded-xl shadow-xl overflow-hidden mt-6">
         <div className="p-6 md:p-8">

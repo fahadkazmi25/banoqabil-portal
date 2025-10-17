@@ -63,8 +63,7 @@ export default function Footer() {
             <div className="space-y-2">
               <h4 className="font-semibold mb-4">Contact Details</h4>
               <p className="text-sm">Alkhidmat Complex, 3 km Khayaban-e-Jinnah, Lahore.</p>
-              <p className="text-sm mt-2">0800 44448</p>
-              <p className="text-sm">+92 328 8888515</p>
+              <p className="text-sm mt-2">+92 3026086689</p>
               <p className="text-sm">info@alkhidmat.org</p>
               <p className="text-sm mt-2">Charity No. FATF/HD/16/316/NOC/24</p>
             </div>
