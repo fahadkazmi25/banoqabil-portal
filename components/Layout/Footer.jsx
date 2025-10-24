@@ -24,7 +24,7 @@ export default function Footer() {
             priority={false}
           />
           <p className="mb-4 text-sm md:text-base">
-            Join Palestine Student Registration and get skilled to dominate the tech world.
+            Join Bano Qabil and get skilled to dominate the tech world.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 max-w-full">
             <input
