@@ -27,12 +27,14 @@ export default function Form() {
     courses,
     levels,
     universities,
+    centers,
     isSubmitting,
     submitError,
     removeDocument,
     updateDocuments,
     submitSuccess,
   } = useFormLogic();
+  console.log(centers,"centers")
   // console.log(formData.educations,"formdata")
 
   if (submitSuccess) {
@@ -121,6 +123,7 @@ export default function Form() {
 
           <CenterPreferencesSection
             districts={filteredDistricts}
+            centers={centers}
             formData={formData}
             updateField={updateField}
             errors={errors}

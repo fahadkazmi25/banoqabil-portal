@@ -3,7 +3,8 @@
 import CollapsibleSection from "../Form/CollapsibleSection"
 import FormField from "../Form/FormField"
 
-export default function CenterPreferencesSection({ formData, errors, updateField,districts }) {
+export default function CenterPreferencesSection({ formData, errors, updateField,districts,centers }) {
+  // console.log(centers,"centers")
   return (
 <CollapsibleSection
             title="IT Center Preferences"
@@ -32,10 +33,10 @@ export default function CenterPreferencesSection({ formData, errors, updateField
                 onChange={(val) => updateField("preferredTrainingCenter", val)}
                 required
                 error={errors.preferredTrainingCenter}
-                options={[
-                  { value: "center1", label: "Center 1" },
-                  { value: "center2", label: "Center 2" }
-                ]}
+                options={centers?.map((c) => ({
+                  value: c.gen_center_id,
+                  label: c.center_name,
+                }))}
               />
             </div>
           </CollapsibleSection>
