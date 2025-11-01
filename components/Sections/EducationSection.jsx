@@ -82,7 +82,7 @@ export default function EducationSection({
           <UploadField
             id={`fileInput-${index}`}
             label="Upload Degree Or Any IT Course Certificate"
-            subLabel="Accepted formats: JPG, PNG, PDF | Max Size: 5MB"
+            subLabel="Accepted formats: JPG, PNG, PDF | Max Size: 2MB"
             value={edu.file}
             removeFile={() => updateEducationField(index, "file", null)}
             error={errors[`educations.${index}.file`]}

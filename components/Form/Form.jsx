@@ -62,7 +62,7 @@ export default function Form() {
      <ProgressBar currentStep={1} totalSteps={9} formData={formData} errors={errors} />
 
       <div className="bg-white border border-gray-100 rounded-xl shadow-xl overflow-hidden mt-6">
-        <div className="p-6 md:p-8">
+      <div className={`p-6 md:p-8 ${isSubmitting ? 'pointer-events-none opacity-60' : ''}`}>
           {/* Success Message */}
           {/* {submitSuccess && (
             <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">

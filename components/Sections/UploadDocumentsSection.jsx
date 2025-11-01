@@ -9,7 +9,7 @@ export default function DocumentUploadsSection({ formData, errors ,removeDocumen
          <DocumentUpload 
           id="cnicFormB"
           label="Upload CNIC or Form-B (upload front & back both)"
-          subLabel="Accepted formats: JPG, PNG, PDF | Max Size: 5MB"
+          subLabel="Accepted formats: JPG, PNG, PDF | Max Size: 2MB"
           accept=".jpg,.jpeg,.png,.pdf"
           multiple={true}
           value={formData.documents || []}

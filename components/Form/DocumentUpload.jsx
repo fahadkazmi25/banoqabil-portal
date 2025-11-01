@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { toast } from "react-hot-toast"; // or your toast library
 import FilePreview from "@/components/Form/FilePreview";
 
 const DocumentUpload = ({
@@ -13,59 +14,71 @@ const DocumentUpload = ({
   onRemove, // Function to remove a file
   multiple = false, // Allow multiple files
 }) => {
-    const handleFileChange = (e) => {
-        const files = Array.from(e.target.files);
-        
-        // Validate files before adding
-        const validFiles = [];
-        const errors = [];
-        
-        files.forEach(file => {
-          // Check file size
-          if (file.size > 5 * 1024 * 1024) {
-            errors.push(`${file.name} exceeds 5MB limit`);
-            return;
-          }
-          
-          // Check file type
-          const validTypes = [
-            'image/jpeg',
-            'image/jpg',
-            'image/png',
-            'image/gif',
-            'image/webp',
-            'image/bmp',
-            'image/svg+xml',
-            'application/pdf'
-          ];
-          
-          if (!validTypes.includes(file.type)) {
-            errors.push(`${file.name} is not a valid file type`);
-            return;
-          }
-          
-          validFiles.push(file);
-        });
-        
-        // Show errors if any
-        if (errors.length > 0) {
-          // alert(errors.join('\n'));
-        }
-        
-        // Add valid files
-        if (validFiles.length > 0 && onChange) {
-          onChange(validFiles);
-        }
-        
-        // Reset input
-        e.target.value = "";
-      };
+  const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
+
+  const handleFileChange = (e) => {
+    const files = Array.from(e.target.files);
+    
+    // Validate files before adding
+    const validFiles = [];
+    const errors = [];
+    
+    files.forEach(file => {
+      // Check file size (2MB limit)
+      if (file.size > MAX_FILE_SIZE) {
+        errors.push(`${file.name} exceeds 2MB limit`);
+        toast.error(`${file.name} exceeds 2MB limit`);
+        return;
+      }
+      
+      // Check file type
+      const validTypes = [
+        'image/jpeg',
+        'image/jpg',
+        'image/png',
+        'image/gif',
+        'image/webp',
+        'image/bmp',
+        'image/svg+xml',
+        'application/pdf'
+      ];
+      
+      if (!validTypes.includes(file.type)) {
+        errors.push(`${file.name} is not a valid file type`);
+        toast.error(`${file.name} is not a valid file type`);
+        return;
+      }
+      
+      validFiles.push(file);
+    });
+    
+    // Add valid files
+    if (validFiles.length > 0 && onChange) {
+      onChange(validFiles);
+      
+      // ✅ Show success toast
+      if (validFiles.length === 1) {
+        toast.success("File uploaded successfully");
+      } else {
+        toast.success(`${validFiles.length} files uploaded successfully`);
+      }
+    }
+    
+    // Reset input
+    e.target.value = "";
+  };
 
   const handleRemove = (index) => {
     if (onRemove) {
       onRemove(index);
+      
+      // ✅ Show success toast for removal
+      // toast.success("File removed successfully");
     }
   };
+
+  // ✅ Check if upload should be disabled
+  const isUploadDisabled = !multiple && value.length > 0;
 
   return (
     <div className="w-full">
@@ -83,8 +96,12 @@ const DocumentUpload = ({
 
         {/* Right Section */}
         <label
-          htmlFor={id}
-          className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2 border-2 rounded-lg cursor-pointer text-xs sm:text-sm font-medium transition-all duration-200 hover:scale-[1.02]"
+          htmlFor={isUploadDisabled ? undefined : id} // ✅ Disable label when file exists
+          className={`flex items-center justify-center gap-2 px-3 sm:px-4 py-2 border-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 ${
+            isUploadDisabled
+              ? "opacity-50 cursor-not-allowed"
+              : "cursor-pointer hover:scale-[1.02]"
+          }`}
           style={{ borderColor: "#2D8E84", color: "#2D8E84" }}
         >
           <img src="/cloud-add.svg" alt="upload" className="h-6 w-6" />
@@ -97,6 +114,7 @@ const DocumentUpload = ({
             multiple={multiple}
             className="hidden"
             onChange={handleFileChange}
+            disabled={isUploadDisabled} // ✅ Disable input when file exists (for single upload)
           />
         </label>
       </div>
